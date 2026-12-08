@@ -25,7 +25,12 @@
     · 목모임 명단은 구글 시트의 '목모임' 탭에서 고칩니다.
  ⑨ 실시간 예배 영상   : 홈 아래 보라색 비디오 카메라 버튼 → 풍선 '실시간 예배 영상을 보시겠습니까?' → 네 → 교회 유튜브 라이브
     · 유튜브 주소는 아래 <script> 의 "⑨" 부분(LIVE_URL)에서 고칩니다.
- ⑩ 나가기 확인       : 나가기(걷는 사람) 버튼 → 풍선 '종료할까요?' → 네 → 종료 / 아니오 → 계속 보기 (아래 <script> 의 "④" 부분)
+ ⑩ 나가기 확인       : (2026-12-08 나가기 버튼은 화면에서 뺐습니다. 그 자리에 목모임이 들어갔습니다)
+ [2026-12-08 추가된 기능] 홈 아래 단추 5개 = 목모임 · 심방순 · 전도회장과 팀장 · 실시간 예배 · 주보
+ ⑪ 심방순 보기           : 녹색 집 버튼 → 풍선 ''심방 순모임 명단'을 열까요?' → 네 → 원형 숫자판 → 심방순 명단
+    · 심방순 명단은 구글 시트의 '심방순' 탭에서 고칩니다. (목, 순장, 순원 1, 순원 2 … 칸 수 제한 없음)
+ ⑫ 전도회장과 팀장 보기  : 노란 세 사람 버튼 → 풍선 ''전도회장과 팀장 명단'을 열까요?' → 네 → 전도회·찬양·팀장 명단
+    · 명단은 구글 시트의 '전도회장과 팀장' 탭에서 고칩니다. (구분, 직분, 이름 1, 이름 2 …)
  ★ 아이콘 설치를 위해 이 파일 옆에 아래 파일들이 함께 있어야 합니다. (GitHub 저장소 맨 위 폴더)
     manifest.json(앱 이름·아이콘 설정), sw.js(설치용 작동 파일),
     icons 폴더(아이콘 그림 4장: icon-192.png, icon-512.png, icon-maskable-512.png, apple-touch-icon.png)
@@ -139,7 +144,7 @@ table{border-collapse:collapse;width:100%} /* 표 공통 설정 (수정 금지) 
 .bq button:active{transform:scale(.97)}
 
 /* ▼ ⑨ 실시간 예배 방송 버튼 + 풍선 — 홈 아래 왼쪽에서 세 번째 자리 (목모임과 주보 사이) */
-.liv{position:absolute;left:calc(35px + (100% - 70px)*2/3);bottom:10px;margin-left:-23px;width:46px;height:46px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0} /* left = 아이콘 4개를 같은 간격으로 놓는 계산(수정 금지), width/height = 크기, 배경 = 투명(transparent, 그림만 보임). 흰 원을 다시 원하면 transparent 를 rgba(255,255,255,.75) 로 바꾸세요 */
+.liv{position:absolute;left:calc(35px + (100% - 70px)*3/4);bottom:10px;margin-left:-23px;width:46px;height:46px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0} /* left = 아이콘 4개를 같은 간격으로 놓는 계산(수정 금지), width/height = 크기, 배경 = 투명(transparent, 그림만 보임). 흰 원을 다시 원하면 transparent 를 rgba(255,255,255,.75) 로 바꾸세요 */
 .liv svg{width:34px;height:34px;fill:#8e2de2} /* 비디오 카메라 그림: 크기(34px)와 색(보라색 #8e2de2). 색을 바꾸려면 이 번호를 바꾸세요 */
 .liv:active{transform:scale(.92)} /* 누를 때 살짝 작아지는 효과 */
 .lq{display:none;position:absolute;right:8px;bottom:64px;z-index:6;width:230px;padding:12px 14px;border-radius:12px;background:#333;color:#fff;text-align:center} /* 풍선: 버튼 위, 짙은 회색 바탕에 흰 글자. 평소엔 숨김 */
@@ -226,12 +231,12 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 /* =====================================================================
    ⑧ 목모임: 하늘색 두 사람 버튼 + 풍선 + 원형 숫자판 + 명단 화면
    ===================================================================== */
-.mok{position:absolute;left:calc(35px + (100% - 70px)/3);bottom:10px;margin-left:-24px;width:48px;height:48px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0} /* [⑨ 추가로 위치 변경] 아이콘 4개를 같은 간격으로: 왼쪽에서 두 번째 자리. 목모임 버튼: 바탕 없이(transparent) 그림만 보임, 누르는 자리 크기 48px */
+.mok{position:absolute;left:35px;bottom:10px;margin-left:-24px;width:48px;height:48px;border:0;border-radius:8px;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0} /* [⑨ 추가로 위치 변경] 아이콘 4개를 같은 간격으로: 왼쪽에서 두 번째 자리. 목모임 버튼: 바탕 없이(transparent) 그림만 보임, 누르는 자리 크기 48px */
 .mok svg{width:32px;height:29px;fill:#1bdaf1} /* 하늘색 두 사람 그림: 크기(너비 32px·높이 29px — 다른 하단 아이콘과 비슷한 크기. 예전 크기는 44px·40px)와 색(하늘색 #1bdaf1). 색을 바꾸려면 이 번호를 바꾸세요 */
 .mok:active{transform:scale(.92)}
-.mkq{display:none;position:absolute;left:calc(35px + (100% - 70px)/3);bottom:66px;transform:translateX(-50%);z-index:6;min-width:220px;padding:12px 14px;border-radius:12px;background:#333;color:#fff;text-align:center} /* '목모임을 열까요?' 풍선: 버튼 바로 위 가운데 */
+.mkq{display:none;position:absolute;left:8px;bottom:66px;z-index:6;min-width:220px;padding:12px 14px;border-radius:12px;background:#333;color:#fff;text-align:center} /* '목모임을 열까요?' 풍선: 버튼 바로 위 가운데 */
 .mkq.on{display:block}
-.mkq::after{content:"";position:absolute;left:50%;margin-left:-8px;top:100%;border:8px solid transparent;border-top-color:#333} /* 풍선 아래 꼬리 (버튼을 가리킴) */
+.mkq::after{content:"";position:absolute;left:27px;margin-left:-8px;top:100%;border:8px solid transparent;border-top-color:#333} /* 풍선 아래 꼬리 (버튼을 가리킴) */
 .mkq .q{font-size:17px;font-weight:700;margin:0 0 10px}
 .mkq .r{display:flex;gap:8px}
 .mkq button{flex:1;height:42px;border:0;border-radius:8px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
@@ -254,6 +259,32 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 .mkok.blink{animation:okb 1s ease-in-out infinite} /* 다중 선택 중에 OK 버튼이 깜빡임 */
 @keyframes okb{50%{background:#ffc420;color:#111;box-shadow:0 0 14px #ffc420}} /* 깜빡일 때 금색으로 */
 .mkm{font-size:13px;line-height:1.5;color:#111;word-break:keep-all;margin:0} /* 가운데 안내 글자 */
+
+/* ▼ [2026-12-08] 홈 아래 단추 5개의 자리: 맨 왼쪽(목모임) 35px … 맨 오른쪽(주보) 끝에서 35px, 그 사이를 4등분
+     목모임 = 0/4, ⑪ 심방순 = 1/4, ⑫ 전도회장과 팀장 = 2/4(가운데), 실시간 예배 = 3/4, 주보 = 4/4 */
+.sim,.jtm{position:absolute;bottom:10px;margin-left:-23px;width:46px;height:46px;border:0;border-radius:50%;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.sim{left:calc(35px + (100% - 70px)/4)}   /* ⑪ 심방순: 왼쪽에서 두 번째 */
+.jtm{left:calc(35px + (100% - 70px)/2)}   /* ⑫ 전도회장과 팀장: 가운데 */
+.sim svg,.jtm svg{width:30px;height:30px}
+.sim:active,.jtm:active{transform:scale(.92)}
+/* ⑪·⑫ 풍선: 단추 바로 위 가운데. 글자·버튼 모양은 목모임 풍선과 같음 */
+.smq,.jtq{display:none;position:absolute;bottom:64px;transform:translateX(-50%);z-index:6;min-width:210px;padding:12px 14px;border-radius:12px;background:#333;color:#fff;text-align:center}
+.smq{left:calc(35px + (100% - 70px)/4);transform:translateX(-35%)} /* 왼쪽 끝에 닿지 않게 살짝 오른쪽으로 */
+.jtq{left:calc(35px + (100% - 70px)/2)}
+.smq.on,.jtq.on{display:block}
+.smq::after,.jtq::after{content:"";position:absolute;left:50%;margin-left:-8px;top:100%;border:8px solid transparent;border-top-color:#333}
+.smq::after{left:35%}
+.smq .q,.jtq .q{font-size:17px;font-weight:700;margin:0 0 10px;line-height:1.4}
+.smq .r,.jtq .r{display:flex;gap:8px}
+.smq button,.jtq button{flex:1;height:42px;border:0;border-radius:8px;font-size:16px;font-weight:700;font-family:inherit;cursor:pointer}
+.smq .y{background:#22b35e;color:#fff}    /* ⑪ '네' 버튼 색 (녹색) */
+.jtq .y{background:#f5c518;color:#2a2000} /* ⑫ '네' 버튼 색 (노랑) */
+.smq .n,.jtq .n{background:#e6e6e6;color:#111}
+/* ⑪ 심방순 원형 숫자판은 녹색으로 (다중 선택 중에는 목모임과 같은 색) */
+.mkw.simring:not(.multi) .seg{fill:rgba(18,110,55,.72)}
+.mkw.simring:not(.multi) .seg.hold{fill:rgba(60,170,100,.88)}
+#sim .panel,#jtm .panel{background:var(--p3);padding:0} /* ⑪·⑫ 명단 화면 바탕: 목모임과 같은 색 */
+.jt-g{font-size:17px!important} /* ⑫ 왼쪽 칸 글자(전도회·찬양·팀장) */
 
 /* ▼ 목모임 명단 화면 (환우 명단과 같은 줄 모양) */
 #mok .panel{background:var(--p3);padding:0} /* 바탕색: 환우 명단과 같은 색(--p3). 검정 바탕을 원하면 var(--p3) 대신 #111 로, 이때 글자색은 아래 .mk-blk 에 color:#fff 추가 */
@@ -286,7 +317,7 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 }
 
 /* ▼ 아이콘 4개(나가기·목모임·실시간 예배·주보) 공통: 검은 동그라미 바탕 */
-.exit,.mok,.liv,.bul{
+.exit,.mok,.sim,.jtm,.liv,.bul{
  background:#000!important;       /* 바탕: 검정 동그라미 */
  border-radius:50%!important;     /* 동그랗게 */
  box-shadow:0 0 6px rgba(0,0,0,.4); /* 동그라미가 사진에서 살짝 떠 보이게 */
@@ -295,6 +326,8 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
    더 약하게: 1.5px → 1px 또는 .45 → .3 / 빛을 아예 없애려면 filter 부분을 지우세요 */
 .exit svg{fill:#3cf2d0;filter:drop-shadow(0 0 1.5px rgba(60,242,208,.45))}  /* 나가기(걷는 사람): 청록 */
 .mok svg{fill:#4fe6ff;filter:drop-shadow(0 0 1.5px rgba(79,230,255,.45))}   /* 목모임(두 사람): 하늘색 */
+.sim svg{fill:#3ee07a;filter:drop-shadow(0 0 1.5px rgba(62,224,122,.45))}   /* ⑪ 심방순(집): 녹색 */
+.jtm svg{fill:#ffd23f;filter:drop-shadow(0 0 1.5px rgba(255,210,63,.45))}   /* ⑫ 전도회장과 팀장(세 사람): 노랑 */
 .liv svg{fill:#c08cff;filter:drop-shadow(0 0 1.5px rgba(192,140,255,.45))}  /* 실시간 예배(카메라): 보라 */
 .bul svg{stroke:#ff6b81;filter:drop-shadow(0 0 1.5px rgba(255,107,129,.45))} /* 주보(문서): 분홍빛 빨강 */
 </style>
@@ -320,7 +353,7 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 <a class="big b4" id="weekly" href="http://webzine.choonghyunchurch.or.kr/1268">주간충현</a> <!-- 연한 파랑 버튼(#7499FF). 누르면 주간충현 웹진으로 이동합니다. 주소 끝 번호(1268)는 구글 시트 '홈' 탭의 '주간충현 번호' 칸 값으로 자동 바뀝니다. 버튼 글자는 여기서 바꿉니다 -->
 </div>
 <!-- 나가기 버튼: 걸어가는 사람 그림. 누르면 풍선 말 "나가기"가 잠깐 나온 뒤 앱이 종료됩니다 (동작은 아래 ④ 나가기 부분) -->
-<button class="exit" id="exit" aria-label="나가기"><svg viewBox="0 0 24 24"><path d="M13.5 5.5c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zM9.8 8.9 7 23h2.1l1.8-8 2.1 2v6h2v-7.5l-2.1-2 .6-3C14.8 12 16.8 13 19 13v-2c-1.9 0-3.5-1-4.3-2.4l-1-1.6c-.4-.6-1-1-1.7-1-.3 0-.5.1-.8.1L6 8.3V13h2V9.6l1.8-.7"/></svg></button>
+<!-- [2026-12-08] 나가기 버튼은 뺐습니다 (그 자리에 목모임). 아래 풍선 말(tip)·확인 풍선(xq) 자리는 다른 기능이 같이 쓰므로 그대로 둡니다 -->
 <div class="tip" id="tip">나가기</div>
 <div class="xq" id="xq"></div> <!-- [마지막 추가] '종료할까요?' 확인 풍선이 들어가는 자리 (내용은 아래 ④ 에서 채웁니다) --> <!-- 풍선 말. 글자를 바꾸려면 아래 ④ 의 TIP_TEXT 를 고치세요 -->
 <!-- 예배순서지(주보) 아이콘: 누르면 풍선 '주보 / 네·아니오'가 나오고, '네'를 누르면 주보·금요집회 두 항목이 나옵니다 (동작은 아래 ⑥ 예배순서지 부분) -->
@@ -329,6 +362,12 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 <!-- ⑧ 목모임 버튼: 하늘색 두 사람 그림 (나가기와 주보 아이콘 사이 가운데). 누르면 '목모임을 열까요?' 풍선이 나옵니다 (동작은 아래 ⑧ 목모임 부분) -->
 <button class="mok" id="mokBtn" aria-label="목모임"><svg viewBox="2 2 58 52"><ellipse cx="21.5" cy="13.5" rx="7.6" ry="10.5"/><ellipse cx="42.5" cy="13.5" rx="7.6" ry="10.5"/><path d="M3 53V44C3 37 11 32 21.5 32C32 32 40 37 40 44V53Z"/><path d="M45 53V41C45 37 43.5 34 41 32C50 32 59 36 59 43V53Z"/></svg></button> <!-- 그림 순서: 왼쪽 머리, 오른쪽 머리, 왼쪽(앞) 사람 몸, 오른쪽(뒤) 사람 몸 -->
 <div class="mkq" id="mkq"></div> <!-- 목모임 풍선이 들어가는 자리 (내용은 프로그램이 채웁니다) -->
+<!-- ⑪ 심방순 버튼: 녹색 집(가운데 하트) 그림. 누르면 ''심방 순모임 명단'을 열까요?' 풍선 (동작은 아래 ⑪ 부분) -->
+<button class="sim" id="simBtn" aria-label="심방순"><svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2.5 1.5 11.5h3V21h15v-9.5h3zM12 18.2l-3.1-2.8c-1.2-1.1-1.1-2.8.1-3.4 1-.5 2-.1 3 .9 1-1 2-1.4 3-.9 1.2.6 1.3 2.3.1 3.4z"/></svg></button>
+<div class="smq" id="smq"></div> <!-- 심방순 풍선 자리 -->
+<!-- ⑫ 전도회장과 팀장 버튼: 노란 세 사람 그림. 누르면 ''전도회장과 팀장 명단'을 열까요?' 풍선 (동작은 아래 ⑫ 부분) -->
+<button class="jtm" id="jtmBtn" aria-label="전도회장과 팀장"><svg viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><circle cx="5.3" cy="9" r="2.4"/><circle cx="18.7" cy="9" r="2.4"/><path d="M6.5 20v-3.6C6.5 13.6 9 12 12 12s5.5 1.6 5.5 4.4V20z"/><path d="M.8 20v-2.8c0-2.2 1.9-3.6 4.4-3.6.8 0 1.4.1 2 .4-.9 1-1.3 2.2-1.3 3.6V20z"/><path d="M23.2 20v-2.8c0-2.2-1.9-3.6-4.4-3.6-.8 0-1.4.1-2 .4.9 1 1.3 2.2 1.3 3.6V20z"/></svg></button>
+<div class="jtq" id="jtq"></div> <!-- 전도회장과 팀장 풍선 자리 -->
 <!-- ⑨ 실시간 예배 방송 버튼: 보라색 비디오 카메라(+) 그림. 누르면 '실시간 예배 방송을 보시겠습니까?' 풍선이 나옵니다 (동작은 아래 ⑨ 부분) -->
 <button class="liv" id="livBtn" aria-label="실시간 예배 방송"><svg viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h11A1.5 1.5 0 0 1 17 6.5v3.2l4-2.7v10l-4-2.7v3.2a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 17.5zM9 8.5v2.5H6.5v2H9v2.5h2V13h2.5v-2H11V8.5z" fill-rule="evenodd"/></svg></button> <!-- 그림: 카메라 몸통(네모) + 오른쪽 렌즈(삼각형) + 가운데 흰 십자(+) 구멍 -->
 <div class="lq" id="lq"></div> <!-- 실시간 방송 풍선이 들어가는 자리 (내용은 프로그램이 채웁니다) -->
@@ -340,6 +379,8 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 <section class="screen" id="parish"></section>   <!-- 교구 소식 -->
 <section class="screen" id="patients"></section> <!-- 환우 명단 -->
 <section class="screen" id="mok"></section>      <!-- ⑧ 목모임 명단 (원형 숫자판에서 고른 목만 보여 줌) -->
+<section class="screen" id="sim"></section>      <!-- ⑪ 심방순 명단 (원형 숫자판에서 고른 목만 보여 줌) -->
+<section class="screen" id="jtm"></section>      <!-- ⑫ 전도회장과 팀장 명단 -->
 <!-- ⑧ 원형 숫자판: 평소엔 숨겨져 있다가 목모임 풍선에서 '네'를 누르면 나타납니다. 숫자 칸은 프로그램이 시트의 목 개수만큼 그립니다 -->
 <div class="mkr" id="mkr"><div class="mkw" id="mkw"><svg id="mksvg" viewBox="0 0 300 300"></svg><div class="mkc"><button class="mkok" id="mkok">OK</button><p class="mkm" id="mkm"></p></div></div></div>
 <!-- ⑦ 아이콘 설치 안내창: 평소엔 화면 아래에 숨어 있다가 1분 뒤 올라옵니다. 글자는 아래 ⑦ 의 INS_TEXT 에서 바꿉니다 -->
@@ -513,12 +554,76 @@ mok:[
   ["김동욱/박선영",["고승재/김미원", "구준모/양모은", "노형훈/강혜경", "박수명/이귀연", "이원정/김명이", "최인헌/백은지", "홍종헌/정명림"]],
   ["김명수/최은희",["김선홍/유옥자", "신장순/김애경", "윤동영/서현선", "이승열/이경옥", "이정협/오은영", "한혁수/김민아", "장윤섭/문정옥"]]
  ]}
+],
+
+/* ── ⑪ '심방순' 명단 (기본값, 2026-12-08). 평소에는 구글 시트 '심방순' 탭의 내용이 우선합니다 ──
+   한 목의 모양:  {n:"1목", soon:[ ["순장 이름",["순원1","순원2", ...]], ... ]}
+   · 순장 칸이 비어 있으면("") 순장 없이 순원만 한 줄로 나옵니다 (8목). '/' 는 한 가족 묶음입니다 */
+sim:[
+ {n:"1목",soon:[
+  ["이종훈",["김남식", "안동현", "양영길", "윤현기", "이계인", "정찬용", "진길영"]]
+ ]},
+ {n:"2목",soon:[
+  ["오동혁",["김경록", "김용율", "김재일", "나수홍", "남연우", "박동훈", "손우석", "이성훈", "이희범", "정회원"]]
+ ]},
+ {n:"3목",soon:[
+  ["오지은",["김선희", "조령/조섭", "황낙순"]],
+  ["이정미",["강문규", "김태출", "김희술", "송정옥/송광옥/문숙향", "박경희", "신범진/안서영", "은창기", "이종구/송선자", "이지은", "주재연/주문찬/손지영/주민환/박상애", "지영일/홍인숙", "황영석/온혜성", "허성삼"]],
+  ["이경순",["김성미", "송영선", "최경희"]],
+  ["고정순",["김효민/김잔디", "문이영", "이수명/이미나/이미진/이미영", "이정자", "이현상", "임정윤"]],
+  ["최명희",["김주미/김소연/김정수/김근형", "신동혁/신윤희", "신승연", "유동운/정낙원", "윤재현/윤병현", "이승훈", "박선희", "최수자", "최태분"]]
+ ]},
+ {n:"4목",soon:[
+  ["남주옥",["박덕용", "신현국/신현경", "이윤자", "임철복", "임하나", "정가원", "정정숙", "조인성"]],
+  ["임은혜",["강현아", "김윤일", "김은자", "김창열", "김화자", "라병영/윤채봉/라미애/라은현", "박영우", "유영화", "유재석/유용화", "이영복", "이영준", "임영순", "타다에리카", "조양례/이영애", "조옥주", "조진영/조지호/조채희", "최두환/최두현"]],
+  ["박옥자",["김연금", "김선주/김정선", "김외득", "노순옥/김태우/김희성/김인식", "박장우", "백영기/박은영", "윤순/김정아/김정미", "이경옥", "이선우", "이희원", "장주완/김영신", "장태옥", "조성희", "최은아/전소윤/전준형", "정동석/정준성"]],
+  ["정복순",["김태기/김해숙", "안금옥/김혜정", "박현선", "박혜경", "설동주", "안영남", "이영찬/이채림", "이은교", "정길남/정성미/정준영", "정송향", "정순자/이재박", "정정운", "형경옥/형윤옥/장우인"]],
+  ["송순이",["김광수/김유진"]]
+ ]},
+ {n:"5목",soon:[
+  ["전성실",["김선재", "김성기/김희은/김희진", "김정애", "윤송남/윤원준/신미희", "장정수", "전종배/최중해/전호준/엄시연"]],
+  ["문인란",["김지영", "노종석/임희연", "박수연/박중혁", "백성환/이복자", "송지희/유택종", "유재희", "이연수", "최규삼", "최승진"]],
+  ["이화향",["고혜숙", "김현자", "김나순/김현수/김현정", "김동용", "박성석", "서인희", "양종희/이문희", "이미경", "이재명", "이찬욱/박영희", "임철남/유인숙", "하성철/김현숙"]],
+  ["이국숙",["박준/박선우/모세영/박응은", "이중한/이태현/양국화", "임선태/손지영/임헌택/박인성", "전옥석", "정대예", "양순희"]],
+  ["김신순",["박연주", "이상우", "이상식/박수경", "이준석/김수연", "유예스더", "진형남/진영훈/진혜인", "장혜림", "진홍용/진양식/진화은", "최대영/안정민", "서점분/최지훈/고소미/최지혜", "한상재"]],
+  ["권정자",["김순옥/안태건", "김장식/강종예/김윤환", "김장열/김정민/김용렬", "김철규", "배련경", "장영자/김시내", "정금례", "최종학/최가영/최단영", "한지연"]]
+ ]},
+ {n:"6목",soon:[
+  ["이정옥",["김명중/송윤전", "김영", "김정찬/김성준", "박상욱/최유진", "박일권", "윤종락/안현숙", "이요/최현희", "이은혜", "정염주/정지환/조정은/정희아", "진관영", "최은희/김영후/김정후/김묘선"]],
+  ["노희례",["김영호/최혜진", "김은숙", "박정표", "안호성/김명희", "이재구/이민호/양지혜/이선주", "장미애", "지강미", "임영숙"]],
+  ["신동옥",["김경순/김중혁/김중석/이보미", "김봉화", "김창균/김창윤", "박은희", "박현옥", "서애경", "양미화", "윤건영", "이수종/임성자", "정창욱/정운창", "최두식", "최정자", "함사순", "황정립"]],
+  ["박현숙",["강대승", "곽은영", "김원규/김진욱", "김원화", "김지하/우혜영/김성하/엄정아", "김철호", "김학준/김혜진/김광범", "안영옥/안정희", "오지수", "유경희/김동환/김효연", "이광택/이병호/이상호", "이초자", "이풍길", "진재인/진세훈"]],
+  ["박정례",["강예승", "김영아/김도형/이재정/김도균/최주희/김도하/정희숙", "윤은호", "최지영", "최광자"]],
+  ["한혜원",["김건식", "승준배/승중호/승현진"]]
+ ]},
+ {n:"7목",soon:[
+  ["송정희",["강덕암", "김용균/김영주/김용태/이영선", "김지철/김은삼", "박찬일/김보숙", "손동석", "안세정", "여운승/여창구", "이경자", "이상우/양소희", "이정환/이유정/이준환/김진영", "이태우", "이형준/조유리", "홍은희", "서정희"]],
+  ["곽노경",["강길원", "권덕용/권도형/송은지", "김공례/문영호", "김지환/김지원/김지일", "박용소/박주예/박제인", "박준모/박준형", "안소영", "엄혜원", "장승준", "전재범/김미지", "최민영/유희영/최준영", "양정란"]]
+ ]},
+ {n:"8목",soon:[
+  ["",["이은주", "최문숙"]],
+  ["",["고승재/김미원", "구준모/양모은", "최인현/백은지"]],
+  ["",["신장순", "한혁수/김민아", "이승열/이경옥", "이정협/오은영"]]
+ ]}
+],
+
+/* ── ⑫ '전도회장과 팀장' 명단 (기본값, 2026-12-08). 평소에는 구글 시트 '전도회장과 팀장' 탭의 내용이 우선합니다 ──
+   한 줄의 모양:  ["구분", "직분", ["이름1","이름2", ...]]   (전도회·찬양은 직분 칸이 비어 있음) */
+jtm:[
+ ["전도회","",["이종훈(바울)", "김동욱(베드로)", "전성실(한나)", "전수선(에스더)", "공연옥(루디아)"]],
+ ["찬양","",["신향옥(인도)", "노형훈(찬양)", "김동욱(찬양)", "백애숙(반주)"]],
+ ["팀장","새가족",["신란희", "진화원"]],
+ ["팀장","선교",["조윤성", "이성숙"]],
+ ["팀장","전도",["노형훈", "최은희"]],
+ ["팀장","봉사",["박옥자", "김복현"]],
+ ["팀장","상조",["김명수", "김미연"]],
+ ["팀장","간사",["윤동영", "문선희"]]
 ]};
 
 /* =====================================================================
    ② -2  구글 시트 연결  (소식지_7 에서 새로 생긴 부분)
    ---------------------------------------------------------------------
-   · 앱이 켜질 때 구글 시트의 탭(홈, 교회소식, 교구소식, 환우명단, 교역자, 협력교회, 목모임)을 읽어 옵니다.
+   · 앱이 켜질 때 구글 시트의 탭(홈, 교회소식, 교구소식, 환우명단, 교역자, 협력교회, 목모임, 심방순, 전도회장과 팀장)을 읽어 옵니다.
    · 시트를 읽는 데 성공하면 위 ② 데이터 대신 시트 내용이 나옵니다. 실패하면 ② 데이터(기본값)가 나옵니다.
    · 시트는 "링크가 있는 모든 사용자 = 뷰어(보기 가능)"로 공유되어 있어야 합니다.
    · 시트의 탭 이름과 맨 윗줄(제목 줄)은 바꾸지 마세요.
@@ -615,6 +720,35 @@ function applyPartners(rows){ /* '협력교회' 탭: 번호, 교회 이름(목�
    · '목' 칸에 숫자만 적어도(예: 3) 앱이 '3목'으로 바꿔 줍니다.
    · ※ 시트에 '목모임' 탭이 아직 없으면 구글이 첫 번째 탭을 대신 보내 오므로,
         맨 윗줄 세 번째 칸이 '순장'인지 확인해서 아니면 읽지 않고 기본값을 씁니다. */
+/* ⑪ '심방순' 탭: 목, 순장, 순원 1~ (칸 수 제한 없음, 한 줄 = 순 하나) — 수정 금지.
+   · 순장 칸이 비어 있어도 순원이 있으면 그 줄을 보여 줍니다. 목 칸이 비면 위 줄의 목으로 이어서 봅니다.
+   · 탭이 없을 때 구글이 첫 탭을 보내 오는 경우를 막으려고, 맨 윗줄 두 번째 칸이 '순장'인지 확인합니다. */
+function applySim(rows){
+ if(!rows.length||cl(rows[0][1]).indexOf("순장")<0)return;
+ var out=[],cur=null,last="";
+ rows.slice(1).forEach(function(r){
+  var m=cl(r[0])||last,s=cl(r[1]);
+  var mem=r.slice(2).map(cl).filter(function(x){return x});   /* 순원 칸 중 글자가 있는 칸만 */
+  if(!m||(!s&&!mem.length))return;
+  if(/^\d+$/.test(m))m+="목";
+  if(!cur||cur.n!==m){cur={n:m,soon:[]};out.push(cur)}
+  last=m;
+  cur.soon.push([s,mem]);
+ });
+ out.sort(function(a,b){return(parseInt(a.n,10)||99)-(parseInt(b.n,10)||99)});
+ if(out.length)DATA.sim=out;
+}
+/* ⑫ '전도회장과 팀장' 탭: 구분, 직분, 이름 1~ — 수정 금지. 맨 윗줄 첫 칸이 '구분'인지 확인합니다 */
+function applyJtm(rows){
+ if(!rows.length||cl(rows[0][0]).indexOf("구분")<0)return;
+ var out=[],last="";
+ rows.slice(1).forEach(function(r){
+  var g=cl(r[0])||last,d=cl(r[1]),names=r.slice(2).map(cl).filter(function(x){return x});
+  if(!g||!names.length)return;
+  last=g;out.push([g,d,names]);
+ });
+ if(out.length)DATA.jtm=out;
+}
 function applyMok(rows){
  if(!rows.length||cl(rows[0][2]).indexOf("순장")<0)return; /* 제목 줄이 다르면 = 목모임 탭이 아님 → 무시 */
  var out=[],cur=null,last="";
@@ -644,7 +778,7 @@ function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify(DATA))}ca
 /* 시트 7개 탭을 읽어 DATA 에 넣고 화면을 다시 그립니다 — 수정 금지 */
 function loadSheet(){
  if(!window.fetch||!window.Promise){warmUp(document.getElementById("weekly").href);return} /* 아주 오래된 휴대폰이면 기본값만 사용 */
- var jobs=[["홈",applyHome],["교회소식",function(r){applyNews(r,"church")}],["교구소식",function(r){applyNews(r,"parish")}],["환우명단",applyPatients],["교역자",applyOfficers],["협력교회",applyPartners],["목모임",applyMok]]; /* ⑧ '목모임' 탭도 함께 읽음 */
+ var jobs=[["홈",applyHome],["교회소식",function(r){applyNews(r,"church")}],["교구소식",function(r){applyNews(r,"parish")}],["환우명단",applyPatients],["교역자",applyOfficers],["협력교회",applyPartners],["목모임",applyMok],["심방순",applySim],["전도회장과 팀장",applyJtm]]; /* ⑧ '목모임' 탭도 함께 읽음 */
  Promise.all(jobs.map(function(j){
   return fetchTab(j[0]).then(function(rows){j[1](rows);return true}).catch(function(e){if(window.console)console.log("시트 읽기 실패:",j[0],e.message);return false});
  })).then(function(res){
@@ -814,16 +948,18 @@ function build(){
  document.getElementById("patients").innerHTML=head("patients")+'<div class="panel">'+DATA.patients.map(function(r){return '<div class="row"><div class="k">'+esc(r[0])+'</div><div class="v">'+r[1].map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div></div>'}).join('')+'<div class="foot">건강하시기를 기원합니다!</div>'+topBtn()+'<div class="pad"></div></div>';
  /* ⑧ 목모임 명단 화면 채우기 (아래 ⑧ 의 renderMok) */
  renderMok();
+ renderSim(); /* ⑪ 심방순 */
+ renderJtm(); /* ⑫ 전도회장과 팀장 */
 }
 
 /* 선택한 화면만 보여 주고 나머지는 숨깁니다 — 수정 금지 */
-var SCREENS=ORDER.concat(["mok"]); /* 화면 전체 목록: 위 4개 + ⑧ 목모임 화면 (목모임은 ◀▶ 화살표 순서에는 들어가지 않음) — 수정 금지 */
+var SCREENS=ORDER.concat(["mok","sim","jtm"]); /* ⑪ 심방순·⑫ 전도회장과 팀장 화면 추가 (2026-12-08) */ // /* 화면 전체 목록: 위 4개 + ⑧ 목모임 화면 (목모임은 ◀▶ 화살표 순서에는 들어가지 않음) — 수정 금지 */
 function show(name){
  if(SCREENS.indexOf(name)<0)name="home";
  SCREENS.forEach(function(n){document.getElementById(n).classList.toggle("on",n===name)});
  window.scrollTo(0,0);
  if(name==="home"){startMq();insTry()}  /* 홈으로 오면 문구 흐름 시작 + (때가 되었으면) ⑦ 아이콘 설치 안내 */
- else{insHide(true);mokClose();liveClose();exitClose()}         /* 다른 화면으로 가면 설치 안내창·목모임 풍선은 잠시 내려 둠 */
+ else{insHide(true);mokClose();liveClose();exitClose();simClose();jtmClose()}         /* 다른 화면으로 가면 설치 안내창·목모임 풍선은 잠시 내려 둠 */
 }
 
 /* 버튼을 눌렀을 때의 동작 — 수정 금지.
@@ -904,7 +1040,7 @@ document.getElementById("byeB").addEventListener("click",function(){ /* '다시 
 });
 var exitBtn=document.getElementById("exit"),exitBox=document.getElementById("xq");
 function exitClose(){exitBox.classList.remove("on")} /* '종료할까요?' 풍선 닫기 — 수정 금지 */
-exitBtn.addEventListener("click",function(e){ /* ① 나가기 버튼을 누르면: '종료할까요?' 풍선 열기 (이미 열려 있으면 닫기) — 수정 금지 */
+if(exitBtn)exitBtn.addEventListener("click",function(e){ /* [2026-12-08] 단추를 뺐으므로 있을 때만 */ /* ① 나가기 버튼을 누르면: '종료할까요?' 풍선 열기 (이미 열려 있으면 닫기) — 수정 금지 */
  e.stopPropagation();
  if(exiting)return;
  bulClose();mokClose();liveClose(); /* 다른 풍선들은 닫기 */
@@ -922,7 +1058,7 @@ exitBox.addEventListener("click",function(e){ /* 풍선 속 버튼을 눌렀을 
  setTimeout(doExit,EXIT_DELAY);
 });
 document.addEventListener("click",exitClose); /* 풍선 바깥을 누르면 닫힘 — 수정 금지 */
-exitBtn.addEventListener("pointercancel",function(){ /* 누르다가 손가락이 벗어나 취소되면 풍선을 숨깁니다 — 수정 금지 */
+if(exitBtn)exitBtn.addEventListener("pointercancel",function(){ /* 누르다가 손가락이 벗어나 취소되면 풍선을 숨깁니다 — 수정 금지 */
  if(!exiting){document.getElementById("tip").classList.remove("on")}
 });
 
@@ -952,7 +1088,7 @@ function bulItems(){ /* 2단계: 주보 / 금요집회 항목 보여 주기 — 
 bulBtn.addEventListener("click",function(e){ /* 아이콘을 누르면: 풍선이 있으면 닫고, 없으면 1단계 열기 — 수정 금지 */
  e.stopPropagation();
  document.getElementById("tip").classList.remove("on"); /* 나가기 풍선이 떠 있으면 숨김 */
- liveClose();exitClose(); /* ⑨ 실시간 방송·나가기 확인 풍선도 닫기 */
+ liveClose();exitClose();simClose();jtmClose(); /* ⑨ 실시간 방송·나가기 확인·⑪·⑫ 풍선도 닫기 */
  if(bulBox.classList.contains("on"))bulClose();else bulAsk();
 });
 bulBox.addEventListener("click",function(e){ /* 풍선 안의 버튼을 눌렀을 때 — 수정 금지 */
@@ -985,7 +1121,7 @@ var lvBtn=document.getElementById("livBtn"),lvBox=document.getElementById("lq");
 function liveClose(){lvBox.classList.remove("on")} /* 풍선 닫기 — 수정 금지 */
 lvBtn.addEventListener("click",function(e){ /* 버튼을 누르면: 풍선이 있으면 닫고, 없으면 열기 — 수정 금지 */
  e.stopPropagation();
- bulClose();mokClose();exitClose();document.getElementById("tip").classList.remove("on"); /* 다른 풍선들은 닫기 */
+ bulClose();mokClose();exitClose();simClose();jtmClose();document.getElementById("tip").classList.remove("on"); /* 다른 풍선들은 닫기 */
  if(lvBox.classList.contains("on")){liveClose();return}
  lvBox.innerHTML='<div class="q">'+esc(LIVE_ASK).replace(/\n/g,"<br>")+'</div><div class="r"><button class="y" data-a="y">'+esc(LIVE_YES)+'</button><button class="n" data-a="n">'+esc(LIVE_NO)+'</button></div>';
  lvBox.classList.add("on");
@@ -1190,11 +1326,12 @@ var mkR=document.getElementById("mkr"),mkW=document.getElementById("mkw"),mkSvg=
 var mkOk=document.getElementById("mkok"),mkMsg=document.getElementById("mkm");
 var mkMulti=false,mkSel=[],mkShow=[];  /* 다중 선택 중인지 / 고른 칸 번호들 / 명단 화면에 보여 줄 목 이름들 — 수정 금지 */
 var mkTimer=null,mkHeld=false,mkDown=-1,mkX=0,mkY=0; /* 길게 누르기 확인용 — 수정 금지 */
+var mkKind="mok"; /* [2026-12-08] 숫자판이 지금 무엇을 고르는지: "mok" = 목모임, "sim" = ⑪ 심방순 — 수정 금지 */
 
 function mokClose(){mkBox.classList.remove("on")} /* 풍선 닫기 — 수정 금지 */
 mkBtn.addEventListener("click",function(e){ /* 버튼을 누르면: 풍선이 있으면 닫고, 없으면 열기 — 수정 금지 */
  e.stopPropagation();
- bulClose();liveClose();exitClose();document.getElementById("tip").classList.remove("on"); /* 주보·실시간 방송·나가기 풍선은 닫기 */
+ bulClose();liveClose();exitClose();simClose();jtmClose();document.getElementById("tip").classList.remove("on"); /* 주보·실시간 방송·나가기·심방순·전도회장 풍선은 닫기 */
  if(mkBox.classList.contains("on")){mokClose();return}
  mkBox.innerHTML='<div class="q">'+esc(MOK_ASK)+'</div><div class="r"><button class="y" data-a="y">'+esc(MOK_YES)+'</button><button class="n" data-a="n">'+esc(MOK_NO)+'</button></div>';
  mkBox.classList.add("on");
@@ -1209,9 +1346,9 @@ document.addEventListener("click",mokClose); /* 풍선 바깥을 누르면 닫�
 
 /* 원형 숫자판 그리기: 목 개수만큼 칸을 똑같이 나눕니다. 12시 방향에서 시작해 시계 방향으로 1목, 2목 … — 수정 금지 */
 function ringDraw(){
- var n=DATA.mok.length,R=148,r=92,C=150,h="";
+ var L=DATA[mkKind],n=L.length,R=148,r=92,C=150,h=""; /* 목모임 또는 심방순의 목 개수만큼 */
  function pt(rad,deg){var a=deg*Math.PI/180;return(C+rad*Math.sin(a)).toFixed(2)+","+(C-rad*Math.cos(a)).toFixed(2)} /* 각도 → 좌표 */
- DATA.mok.forEach(function(m,i){
+ L.forEach(function(m,i){
   var a0=360*i/n,a1=360*(i+1)/n,mid=(a0+a1)/2,big=(a1-a0)>180?1:0;
   var num=(String(m.n).match(/\d+/)||[m.n])[0]; /* '3목' → 숫자 3만 표시 */
   h+='<path class="seg" data-i="'+i+'" d="M'+pt(R,a0)+' A'+R+','+R+' 0 '+big+' 1 '+pt(R,a1)+' L'+pt(r,a1)+' A'+r+','+r+' 0 '+big+' 0 '+pt(r,a0)+' Z"/>';
@@ -1229,7 +1366,7 @@ function ringPaint(){ /* 고른 칸 색칠 + 가운데 안내 글자 + OK 깜빡
  mkMsg.textContent=mkMulti?MOK_MSG_MULTI+" ("+mkSel.length+"개 선택)":MOK_MSG;
  mkOk.classList.toggle("blink",mkMulti);
 }
-function ringOpen(){mkMulti=false;mkSel=[];ringDraw();ringPaint();mkR.classList.add("on")} /* 숫자판 열기 — 수정 금지 */
+function ringOpen(kind){mkKind=kind||"mok";mkW.classList.toggle("simring",mkKind==="sim");mkMulti=false;mkSel=[];ringDraw();ringPaint();mkR.classList.add("on")} /* 숫자판 열기 (kind: 비우면 목모임, "sim" 이면 심방순) — 수정 금지 */
 function ringClose(){mkR.classList.remove("on");clearTimeout(mkTimer)}                  /* 숫자판 닫기 — 수정 금지 */
 function ringIndex(e){var s=e.target.closest&&e.target.closest(".seg");return s?+s.getAttribute("data-i"):-1} /* 누른 칸 번호 — 수정 금지 */
 
@@ -1270,11 +1407,14 @@ mkOk.addEventListener("click",function(){ /* OK 버튼 — 수정 금지 */
  mkMsg.textContent=mkMulti?"목 번호를 하나 이상 골라 주세요.":MOK_MSG; /* 아무것도 안 골랐으면 안내만 */
 });
 
-function mokOpen(idx){ /* 고른 목들의 명단 화면 열기 — 수정 금지 */
- mkShow=idx.map(function(i){return DATA.mok[i].n});
+function goScreen(n){if(location.hash==="#"+n)show(n);else location.hash=n} /* 그 화면으로 가기 — 수정 금지 */
+function mokOpen(idx){ /* 고른 목들의 명단 화면 열기 (목모임 또는 ⑪ 심방순) — 수정 금지 */
+ var names=idx.map(function(i){return DATA[mkKind][i].n});
  ringClose();
+ if(mkKind==="sim"){simShow=names;renderSim();goScreen("sim");return}
+ mkShow=names;
  renderMok();
- if(location.hash==="#mok")show("mok");else location.hash="mok";
+ goScreen("mok");
 }
 /* 목모임 명단 화면 만들기 (맨 위 노란 '홈' 줄 + 목별 순장·순원 표) — 수정 금지 */
 function renderMok(){
@@ -1288,6 +1428,88 @@ function renderMok(){
    '</div></div>';
  }).join('');
  document.getElementById("mok").innerHTML=hd+'<div class="panel">'+body+topBtn()+'<div class="pad"></div></div>';
+}
+
+/* =====================================================================
+   ⑪ 심방순 (홈 아래 왼쪽에서 두 번째, 녹색 집 버튼)   [2026-12-08]
+   ---------------------------------------------------------------------
+   순서: 버튼 → 풍선 ''심방 순모임 명단'을 열까요?' [네][아니오]
+         · 네 → 원형 숫자판(녹색) → 목 번호 톡 = 그 목의 심방순 / 2초 꾹 = 여러 목 고르기 (목모임과 같음)
+   ※ 명단은 구글 시트 '심방순' 탭에서 읽어 옵니다. (탭이 없으면 위 ② 데이터의 sim 기본값)
+   ===================================================================== */
+var SIM_ASK="'심방 순모임 명단'을 열까요?"; /* 풍선 글자 */
+var SIM_TITLE="심방순";                    /* 명단 화면 제목 (여러 목을 골랐을 때) */
+var SIM_TITLE_ONE=" 심방순";               /* 한 목만 골랐을 때 제목 뒤에 붙는 글자 (예: '3목 심방순') */
+var simShow=[]; /* 명단 화면에 보여 줄 목 이름들 — 수정 금지 */
+var smBtn=document.getElementById("simBtn"),smBox=document.getElementById("smq");
+function simClose(){if(smBox)smBox.classList.remove("on")} /* 풍선 닫기 — 수정 금지 */
+smBtn.addEventListener("click",function(e){ /* 버튼: 풍선 열기/닫기 — 수정 금지 */
+ e.stopPropagation();
+ bulClose();mokClose();liveClose();exitClose();jtmClose();document.getElementById("tip").classList.remove("on");
+ if(smBox.classList.contains("on")){simClose();return}
+ smBox.innerHTML='<div class="q">'+esc(SIM_ASK)+'</div><div class="r"><button class="y" data-a="y">'+esc(MOK_YES)+'</button><button class="n" data-a="n">'+esc(MOK_NO)+'</button></div>';
+ smBox.classList.add("on");
+});
+smBox.addEventListener("click",function(e){ /* 풍선 속 버튼 — 수정 금지 */
+ e.stopPropagation();
+ var b=e.target.closest("button");if(!b)return;
+ simClose();
+ if(b.dataset.a==="y")ringOpen("sim"); /* 네 → 녹색 숫자판 */
+});
+document.addEventListener("click",simClose); /* 풍선 바깥을 누르면 닫힘 — 수정 금지 */
+/* 심방순 명단 화면 만들기 — 왼쪽 칸은 '1목', 가운데는 심방 순장, 오른쪽은 순원 (순장이 없으면 가운데 칸이 빔) — 수정 금지 */
+function renderSim(){
+ var list=DATA.sim.filter(function(m){return!simShow.length||simShow.indexOf(m.n)>=0});
+ if(!list.length)list=DATA.sim;
+ var title=list.length===1?list[0].n+SIM_TITLE_ONE:SIM_TITLE;
+ var hd='<header><button class="ib" data-go="home" aria-label="홈">'+HOME+'</button><h2>'+esc(title)+'</h2><span class="ib sp"></span></header>';
+ var body=list.map(function(m){
+  return '<div class="mk-blk"><div class="mk-k"><b>'+esc(m.n)+'</b></div><div class="mk-s">'+
+   m.soon.map(function(s){return '<div class="mk-r"><div class="mk-n">'+esc(s[0])+'</div><div class="mk-m">'+s[1].map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>'}).join('')+
+   '</div></div>';
+ }).join('');
+ document.getElementById("sim").innerHTML=hd+'<div class="panel">'+body+topBtn()+'<div class="pad"></div></div>';
+}
+
+/* =====================================================================
+   ⑫ 전도회장과 팀장 (홈 아래 가운데, 노란 세 사람 버튼)   [2026-12-08]
+   ---------------------------------------------------------------------
+   순서: 버튼 → 풍선 ''전도회장과 팀장 명단'을 열까요?' [네][아니오] → 네 → 명단 화면 (숫자판 없음)
+   ※ 명단은 구글 시트 '전도회장과 팀장' 탭에서 읽어 옵니다. (탭이 없으면 위 ② 데이터의 jtm 기본값)
+   ===================================================================== */
+var JTM_ASK="'전도회장과 팀장 명단'을 열까요?"; /* 풍선 글자 */
+var JTM_TITLE="전도회장과 팀장";               /* 명단 화면 제목 */
+var jtBtn=document.getElementById("jtmBtn"),jtBox=document.getElementById("jtq");
+function jtmClose(){if(jtBox)jtBox.classList.remove("on")} /* 풍선 닫기 — 수정 금지 */
+jtBtn.addEventListener("click",function(e){ /* 버튼: 풍선 열기/닫기 — 수정 금지 */
+ e.stopPropagation();
+ bulClose();mokClose();liveClose();exitClose();simClose();document.getElementById("tip").classList.remove("on");
+ if(jtBox.classList.contains("on")){jtmClose();return}
+ jtBox.innerHTML='<div class="q">'+esc(JTM_ASK)+'</div><div class="r"><button class="y" data-a="y">'+esc(MOK_YES)+'</button><button class="n" data-a="n">'+esc(MOK_NO)+'</button></div>';
+ jtBox.classList.add("on");
+});
+jtBox.addEventListener("click",function(e){ /* 풍선 속 버튼 — 수정 금지 */
+ e.stopPropagation();
+ var b=e.target.closest("button");if(!b)return;
+ jtmClose();
+ if(b.dataset.a==="y"){renderJtm();goScreen("jtm")} /* 네 → 명단 화면 */
+});
+document.addEventListener("click",jtmClose); /* 풍선 바깥을 누르면 닫힘 — 수정 금지 */
+/* 전도회장과 팀장 화면 만들기: 구분(전도회·찬양·팀장)마다 묶음 하나. 직분(새가족 등)이 있으면 가운데 칸에 — 수정 금지 */
+function renderJtm(){
+ var groups=[];
+ DATA.jtm.forEach(function(r){
+  var g=groups[groups.length-1];
+  if(!g||g.n!==r[0]){g={n:r[0],rows:[]};groups.push(g)}
+  g.rows.push(r);
+ });
+ var hd='<header><button class="ib" data-go="home" aria-label="홈">'+HOME+'</button><h2>'+esc(JTM_TITLE)+'</h2><span class="ib sp"></span></header>';
+ var body=groups.map(function(g){
+  return '<div class="mk-blk"><div class="mk-k"><b class="jt-g">'+esc(g.n)+'</b></div><div class="mk-s">'+
+   g.rows.map(function(r){return '<div class="mk-r">'+(r[1]?'<div class="mk-n">'+esc(r[1])+'</div>':'')+'<div class="mk-m">'+r[2].map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</div></div>'}).join('')+
+   '</div></div>';
+ }).join('');
+ document.getElementById("jtm").innerHTML=hd+'<div class="panel">'+body+topBtn()+'<div class="pad"></div></div>';
 }
 
 /* ▼ 앱을 시작하는 부분 — 수정 금지.
