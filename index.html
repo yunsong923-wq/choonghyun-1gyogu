@@ -248,11 +248,11 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 .mkr.on{display:flex}
 .mkw{position:relative;width:min(86vw,330px);height:min(86vw,330px);touch-action:none} /* 숫자판 크기: 화면 폭의 86% (최대 330px) */
 .mkw svg{width:100%;height:100%;display:block;overflow:visible}
-.mkw .seg{fill:rgba(92,28,128,.70);stroke:rgba(20,0,30,.75);stroke-width:1.6;transition:fill .2s;cursor:pointer} /* 숫자 칸: 반투명 보라(.70 = 진하기 0~1) */
-.mkw .seg.hold{fill:rgba(150,80,190,.85)} /* 길게 누르는 동안 살짝 밝아짐 */
+.mkw .seg{fill:rgb(92,28,128);stroke:rgb(20,0,30);stroke-width:1.6;transition:fill .2s;cursor:pointer} /* 숫자 칸: 불투명 보라 [2026-12-13 98번: 반투명 → 불투명] */
+.mkw .seg.hold{fill:rgb(150,80,190)} /* 길게 누르는 동안 살짝 밝아짐 */
 .mkw .num{fill:#fff;font-size:24px;font-weight:800;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:3px;pointer-events:none} /* 숫자: 흰 글자 + 검은 테두리로 또렷하게. 크기 24 */
-.mkw.multi .seg{fill:rgba(20,110,130,.72)} /* 다중 선택 모드: 숫자판 전체가 청록색으로 바뀜 */
-.mkw.multi .seg.sel{fill:rgba(255,196,32,.95)} /* 다중 선택 모드에서 고른 칸: 금색 */
+.mkw.multi .seg{fill:rgb(20,110,130)} /* 다중 선택 모드: 숫자판 전체가 청록색으로 바뀜 */
+.mkw.multi .seg.sel{fill:rgb(255,196,32)} /* 다중 선택 모드에서 고른 칸: 금색 */
 .mkw.multi .num.sel{fill:#111;stroke:#fff} /* 고른 칸의 숫자: 검정 글자 + 흰 테두리 */
 .mkc{position:absolute;left:19%;top:19%;width:62%;height:62%;border-radius:50%;background:rgba(206,240,228,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10%;box-shadow:inset 0 0 0 2px rgba(0,0,0,.25)} /* 가운데 동그라미: 반투명 연한 민트색. 62% = 숫자판 안쪽 테두리에 딱 맞는 크기 (수정 금지) */
 .mkok{width:96px;height:40px;border:2px solid #0d3d52;border-radius:20px;background:#1d6f8f;color:#fff;font-size:21px;font-family:inherit;cursor:pointer;margin-bottom:10px} /* 원형 OK 버튼 */
@@ -282,8 +282,8 @@ a.big{display:flex;align-items:center;justify-content:center;text-decoration:non
 .jtq .y{background:#f5c518;color:#2a2000} /* ⑫ '네' 버튼 색 (노랑) */
 .smq .n,.jtq .n{background:#e6e6e6;color:#111}
 /* ⑪ 심방순 원형 숫자판은 청색으로 (다중 선택 중에는 목모임과 같은 색) */
-.mkw.simring:not(.multi) .seg{fill:rgba(25,70,180,.72)}
-.mkw.simring:not(.multi) .seg.hold{fill:rgba(70,120,230,.88)}
+.mkw.simring:not(.multi) .seg{fill:rgb(25,70,180)}
+.mkw.simring:not(.multi) .seg.hold{fill:rgb(70,120,230)}
 #sim .panel,#jtm .panel{background:var(--p3);padding:0} /* ⑪·⑫ 명단 화면 바탕: 목모임과 같은 색 */
 .jt-g{font-size:17px!important}
 /* [2026-12-08] 명단을 열었을 때 2초 동안 나오는 안내 풍선 (노란 제목 줄 바로 아래 가운데) */
@@ -1401,6 +1401,13 @@ function ringUp(e){ /* 손가락을 뗌 — 수정 금지 */
  }else{mokOpen([i])}                                  /* 처음 상태: 톡 → 그 목 바로 열기 */
 }
 mkSvg.addEventListener("pointerup",ringUp);
+/* [2026-12-13 98번] 유령 클릭 막기
+   숫자 칸에서 손가락을 떼면 숫자판이 닫히고 명단 화면으로 넘어가는데, 휴대폰은 그 뒤에 같은 자리로 '누름(click)'을 한 번 더 보냄.
+   그 누름이 숫자판 밑에 있던 '교회소식'·'교구소식' 단추에 떨어져 엉뚱한 화면이 뜨던 문제 → 손을 뗀 뒤 0.6초 동안 들어오는 누름은 버림 */
+var mkGhostUntil=0;
+mkSvg.addEventListener("pointerup",function(){if(!mkR.classList.contains("on"))mkGhostUntil=Date.now()+600}); /* 손을 떼서 숫자판이 닫혔을 때만 0.6초 동안 막음 (여러 개 고를 때 OK는 그대로) */
+mkSvg.addEventListener("touchend",function(e){if(e.cancelable)e.preventDefault()},{passive:false}); /* 휴대폰이 따로 만드는 누름 자체를 막음 */
+document.addEventListener("click",function(e){if(Date.now()<mkGhostUntil){e.preventDefault();e.stopPropagation()}},true); /* 그래도 들어온 누름은 버림 */
 mkSvg.addEventListener("pointercancel",ringUp);
 mkSvg.addEventListener("pointermove",function(e){ /* 누른 채로 손가락이 많이 움직이면 취소 — 수정 금지 */
  if(mkDown>=0&&Math.abs(e.clientX-mkX)+Math.abs(e.clientY-mkY)>18){ringUp({type:"cancel"})}
