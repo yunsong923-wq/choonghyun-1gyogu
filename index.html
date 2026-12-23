@@ -1152,6 +1152,11 @@ window.addEventListener("pageshow",liveClose);    /* 유튜브에서 '뒤로가�
    · '아니오'를 누르면 소식지를 닫을 때까지 다시 뜨지 않습니다. (다음에 링크를 열면 다시 뜸)
    ※ 카카오톡 안에서는 휴대폰에 아이콘이 이미 설치되어 있는지 알 수가 없어서 안내창이 뜰 수 있습니다.
       이때 '네'를 눌러 크롬으로 넘어가면 "이미 설치되어 있습니다"라고 알려 드립니다.
+   ★ 지금은 INS_AUTO=true (자동 설치 방식): 위의 '네/아니오' 안내창은 쓰지 않고(코드는 남겨 둠)
+      · 카카오톡: 처음 열면 '아이콘 설치 중입니다. 잠시만 기다리세요.' → 크롬(아이폰은 사파리)으로 바로 전환
+      · 크롬: 화면을 처음 한 번 누르면 휴대폰의 설치 창이 바로 뜸 (휴대폰 보안상 한 번 누르는 것은 꼭 필요)
+      · 아이폰 사파리: 네/아니오 없이 설치 방법 안내만
+      INS_AUTO=false 로 바꾸면 예전 방식으로 돌아갑니다.
    수정 가능한 값은 아래와 같습니다. (\n 은 줄바꿈입니다)
    ===================================================================== */
 var INS_DELAY=60000;   /* 홈 화면이 뜬 뒤 안내창이 올라오기까지의 시간. 60000 = 1분 (30000 = 30초) */
@@ -1174,6 +1179,10 @@ var INS_TEXT={
  iosNote:  "※ 주의: 아이폰은 반드시 사파리(Safari)에서 설치해야 합니다. 공유 버튼이 안 보이면 화면을 살짝 아래로 내렸다가 올려 보세요.", /* ④ 아이폰 설치 방법 아래 */
  iosStuck: "사파리로 바뀌지 않았습니다.\n카카오톡 화면 아래(또는 위)의 ⋯ 버튼을 누른 뒤 'Safari로 열기'를 선택해 주세요.\n사파리에서 소식지가 열리면 설치 방법을 안내해 드립니다." /* 3초가 지나도 카카오톡에 그대로 있을 때 */
 };
+var INS_AUTO=true;      /* true = 묻는 안내창 없이 바로 설치로 진행(지금 방식) · false = 예전처럼 1분 뒤 '설치하시겠습니까?' 안내창 */
+var INS_BUSY="아이콘 설치 중입니다.\n잠시만 기다리세요."; /* 크롬·사파리로 화면이 바뀌는 동안, 설치 준비 동안 나오는 글 */
+var INS_TAP="준비되었습니다.\n화면을 한 번 눌러 주세요.";  /* 크롬 설치 창은 사용자가 한 번 눌러야만 뜹니다(휴대폰 보안 규칙) */
+var KAKAO_AUTO_KEY="n1_kakao_auto"; /* 카카오톡에서 크롬으로 이미 한 번 넘겼는지 기록 이름 — 수정 금지 */
 var INS_WAIT_MAX=40000; /* 크롬의 설치 준비를 기다리는 최대 시간. 40000 = 40초. 넘으면 '메뉴로 설치하는 방법'을 안내 */
 var IOS_DONE_KEY="n1_ios_installed"; /* 아이폰에서 '설치했어요'를 누른 기록 이름 — 수정 금지 */
 
@@ -1222,6 +1231,7 @@ function insTry(){ /* 지금 안내창을 띄울 때인지 확인하고, 때가 
  if(!insEnv||insNo||insDone||insWaiting||insEnv==="app")return; /* 아직 준비 전이거나, 아니오·설치 완료·이미 설치면 안 띄움 */
  if(!document.getElementById("home").classList.contains("on"))return; /* 홈 화면일 때만 */
  if(document.getElementById("ins").classList.contains("on"))return;  /* 이미 떠 있으면 */
+ if(INS_AUTO){insAutoTry();return}                                  /* 자동 설치 방식이면 아래 예전 안내창(네/아니오)은 쓰지 않음 — 코드는 남겨 둠 */
  if(insEnv==="kakao"){if(insDue)insMsg(INS_TEXT.kakao,[[INS_YES,insToChrome],[INS_NO,insNoClick]]);return}
  if(insEnv==="iosKakao"){if(insDue)insShow('<p class="ins-m">'+insText(INS_TEXT.iosKakao)+'</p><p class="ins-n">'+insText(INS_TEXT.iosKakaoNote)+'</p>',[[INS_YES,insToSafari],[INS_NO,insNoClick]]);return} /* 안내 글 + 주의 문구 */
  if(insEnv==="ios"){
@@ -1233,6 +1243,44 @@ function insTry(){ /* 지금 안내창을 띄울 때인지 확인하고, 때가 
  if(insArrived){insMsg(INS_TEXT.arrived,[[INS_YES,insInstall],[INS_NO,insNoClick]]);return} /* 카카오톡에서 넘어온 직후엔 1분 기다리지 않고 바로 */
  if(insDue&&insPrompt)insMsg(INS_TEXT.chrome,[[INS_YES,insInstall],[INS_NO,insNoClick]]);   /* 크롬이 '설치 가능'이라고 알려 준 경우에만 (설치되어 있으면 알려 주지 않음) */
 }
+/* ---------- 자동 설치 방식 (INS_AUTO=true 일 때) ---------- */
+function insBusy(){insShow('<div class="ins-s"></div><p class="ins-m" style="text-align:center">'+insText(INS_BUSY)+'</p>',[])} /* '아이콘 설치 중입니다' + 도는 표시 (버튼 없음) */
+function insAutoTry(){ /* 휴대폰 종류별로 묻지 않고 바로 진행 */
+ if(insEnv==="kakao"){                       /* 안드로이드 카카오톡: 처음 한 번은 열자마자 크롬으로 */
+  if(tryGet(KAKAO_AUTO_KEY))return;            /* 이미 한 번 넘겼으면 카카오톡에서 그대로 보기 */
+  trySet(KAKAO_AUTO_KEY,"1");insBusy();
+  setTimeout(insToChrome,1200);return;         /* 글을 1.2초 보여 준 뒤 크롬으로 (insToChrome 이 안내창을 내림) */
+ }
+ if(insEnv==="iosKakao"){                    /* 아이폰 카카오톡: 처음 한 번은 사파리로 */
+  if(tryGet(KAKAO_AUTO_KEY))return;
+  trySet(KAKAO_AUTO_KEY,"1");insBusy();
+  setTimeout(insToSafari,1200);return;
+ }
+ if(insEnv==="ios"){                         /* 아이폰 사파리: 프로그램으로 설치할 수 없어 방법 안내만 (네/아니오 없음) */
+  if(tryGet(IOS_DONE_KEY))return;
+  if(insDue||insArrived){insArrived=false;insIosGuide()}
+  return;
+ }
+ /* 크롬 등: 크롬이 '설치 가능'을 알려 주면, 사용자가 화면을 처음 누르는 순간 설치 창을 띄움 */
+ if(insArrived){                             /* 카카오톡에서 막 넘어왔으면 준비되는 동안 '설치 중' 글 */
+  insArrived=false;
+  if(insPrompt){insMsg(INS_TAP,[]);return}
+  insWaiting=true;insBusy();
+  clearTimeout(insWaitTimer);
+  insWaitTimer=setTimeout(function(){ /* 오래 기다려도 준비가 안 되면 메뉴로 설치하는 방법 안내 */
+   if(!insWaiting)return;insWaiting=false;
+   insMsg(INS_TEXT.manual,[["확인",insClose]]);
+  },INS_WAIT_MAX);
+ }
+}
+document.addEventListener("click",function(e){ /* 자동 방식: 화면 어디든 처음 누르면 크롬 설치 창 */
+ if(!INS_AUTO||!insPrompt||insNo||insEnv==="app")return;
+ if(e.target.closest&&e.target.closest("#insBtns"))return; /* 안내창 버튼은 버튼이 알아서 처리 */
+ var p=insPrompt;insPrompt=null;insNo=true;   /* 이번에 한 번만 (소식지를 닫았다 열면 다시) */
+ p.prompt();                                  /* 휴대폰의 "설치하시겠습니까?" 창 */
+ p.userChoice.then(function(c){if(c.outcome!=="accepted")insHide()});
+},true);
+
 function tryGet(k){try{return localStorage.getItem(k)}catch(e){return null}}  /* 휴대폰 저장소 읽기 (못 쓰는 환경이면 null) — 수정 금지 */
 function trySet(k,v){try{localStorage.setItem(k,v)}catch(e){}}               /* 휴대폰 저장소에 쓰기 — 수정 금지 */
 
@@ -1283,6 +1331,7 @@ window.addEventListener("beforeinstallprompt",function(e){ /* 크롬이 "이 소
  insPrompt=e;
  if(insWaiting){              /* '네'를 누르고 기다리던 중이면 → '설치' 버튼 보여 주기 */
   insWaiting=false;clearTimeout(insWaitTimer);
+  if(INS_AUTO){insMsg(INS_TAP,[]);return}  /* 자동 방식: 버튼 없이 '화면을 한 번 눌러 주세요' */
   insMsg(INS_TEXT.ready,[["설치",insInstall,"blink"],[INS_NO,insNoClick]]);
  }else insTry();
 });
